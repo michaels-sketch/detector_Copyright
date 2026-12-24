@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detector de Copyright: revisa el copyright antes de publicar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e9edf3;--card:#fff;--ink:#182038;--mute:#5b647a;--line:#c6cddb;--acc:#3346d3;--verde:#178a4c;--amarillo:#d99a00;--rojo:#d13438;--gris:#80889a}
+@media(prefers-color-scheme:dark){:root{--bg:#121726;--card:#1b2236;--ink:#edf0f8;--mute:#a3abc0;--line:#343d57;--acc:#8c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:32px 18px}
+h1,h2,#veredicto{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:800;margin:0 0 8px}
+h2{font-size:1.3rem;margin:0 0 12px}
+section,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;margin-top:12px;font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit;width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+button{background:var(--acc);color:var(--card);border:0;font-weight:700;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.luces{display:flex;gap:14px;background:#182038;border-radius:60px;padding:12px 18px;width:max-content;margin:0 auto 16px}
+.luces i{width:44px;height:44px;border-radius:50%;background:var(--c);opacity:.18}
+.luces i.on{opacity:1;box-shadow:0 0 22px var(--c)}
+#veredicto{font-size:1.8rem;text-align:center;margin:0 0 12px}
+.plat{display:grid;grid-template-columns:90px 1fr 70px;gap:10px;align-items:center;margin:8px 0}
+meter{width:100%;height:18px}
+a{color:var(--acc);overflow-wrap:anywhere}
+small,.mute{color:var(--mute)}
+iframe{width:100%;height:70px;border:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Detector de Copyright</h1>
+<p class="mute">Revisa el riesgo de copyright de una canción antes de usarla en tu contenido.</p>
+
+<details id="config" open>
+<summary>1. Conecta tus APIs</summary>
+<label>Clave de Gemini (IA que analiza)<input id="gkey" type="password" autocomplete="off"></label>
+<button id="conectar">Conectar IA</button>
+<label>Modelo<select id="modelo"><option value="">Conecta la IA para ver los modelos</option></select></label>
+<label>Token de AudD (solo para reconocer archivos)<input id="akey" type="password" autocomplete="off"></label>
+<small>Las claves se guardan únicamente en este navegador. Consíguelas en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> y <a href="https://dashboard.audd.io" target="_blank" rel="noopener">AudD</a>.</small>
+</details>
+
+<section>
+<h2>2. Elige la pista</h2>
+<label>Nombre de la canción y artista<input id="nombre" placeholder="Ej.: título, artista, versión"></label>
+<label>O sube el audio (máx. 10 MB, mejor un fragmento de 20 s)<input id="archivo" type="file" accept="audio/*"></label>
+<button id="analizar">Analizar pista</button>
+<p id="estado" role="status"></p>
+<div id="opciones"></div>
+</section>
+
+<section id="resultado" hidden>
+<div class="luces" aria-hidden="true"><i id="l-verde" style="--c:var(--verde)"></i><i id="l-amarillo" style="--c:var(--amarillo)"></i><i id="l-rojo" style="--c:var(--rojo)"></i><i id="l-gris" style="--c:var(--gris)"></i></div>
+<p id="veredicto" aria-live="polite"></p>
+<div id="detalle"></div>
+</section>
+
+<section>
+<h2>Comentarios sobre la herramienta</h2>
+<label>Tipo<select id="tipo"><option>Sugerencia</option><option>Error</option><option>Resultado incorrecto</option></select></label>
+<label>Comentario<textarea id="comentario" rows="4"></textarea></label>
+<button id="enviar">Continuar en GitHub</button>
+<small>Se publica como un issue público del repositorio; necesitas una cuenta de GitHub.</small>
+</section>
+<p><small>Resultado orientativo generado por IA. No es asesoría legal ni garantiza que no habrá reclamaciones. Guarda siempre la licencia de la música que uses.</small></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
